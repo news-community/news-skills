@@ -5,8 +5,8 @@
 [![ClawHub: local-news-api](https://img.shields.io/badge/ClawHub-local--news--api-orange.svg)](https://clawhub.ai/alaskanews/skills/local-news-api)
 
 Open, read-only tools for building on community newsroom reporting, from Communities News.
-The example newsroom throughout is **Alaska News** at [alaskanews.com](https://alaskanews.com),
-whose public API is `https://alaskanews.com/api/v1`. It is the first newsroom on the platform and
+The example newsroom throughout is **Alaska News** at [alaska.news](https://alaska.news),
+whose public API is `https://alaska.news/api/v1`. It is the first newsroom on the platform and
 the default, not the only one the tools can reach.
 
 ## The problem
@@ -36,7 +36,7 @@ ask: `brief --out FILE`, and `--out FILE` in the other two, replacing a file alr
 
 | Skill | What it does |
 |-------|--------------|
-| [`skills/local-news-api`](skills/local-news-api/SKILL.md) | **Local News API**: a read-only client for a newsroom's public API (for example `https://alaskanews.com/api/v1`). 18 modes: `check` (what your key reaches), `digest` and `browse` (what's published; `digest --date` for one day's stories, a summary each; `browse --since` for what is new on a beat), `near` (recent stories nearest a point you give), `search` and `angles` (five-Ws discovery), `brief` (a research brief before writing), `article`, `transcript`, `events` (upcoming meetings, hearings and comment deadlines), `people` and `person` (the Who axis), `topics` and `tags` (beats and subjects), `rag` (answer plus traceable citations), `clips` (the quotable clips from an article or a meeting) and `clip`, and `communities`. |
+| [`skills/local-news-api`](skills/local-news-api/SKILL.md) | **Local News API**: a read-only client for a newsroom's public API (for example `https://alaska.news/api/v1`). 18 modes: `check` (what your key reaches), `digest` and `browse` (what's published; `digest --date` for one day's stories, a summary each; `browse --since` for what is new on a beat), `near` (recent stories nearest a point you give), `search` and `angles` (five-Ws discovery), `brief` (a research brief before writing), `article`, `transcript`, `events` (upcoming meetings, hearings and comment deadlines), `people` and `person` (the Who axis), `topics` and `tags` (beats and subjects), `rag` (answer plus traceable citations), `clips` (the quotable clips from an article or a meeting) and `clip`, and `communities`. |
 | [`skills/meeting-prep`](skills/meeting-prep/SKILL.md) | **Meeting Prep**: get ready for a public meeting. Meetings, hearings and comment or appeal deadlines coming up on a topic, each with its official notice and the coverage already linked to it; with a key, what was reported, what was said at earlier meetings and who is on the record. The calendar part needs no key. |
 | [`skills/cite-check`](skills/cite-check/SKILL.md) | **Cite Check**: check the quotations in a draft against the newsroom's meeting transcripts and articles (verbatim, close, or not found in what was searched), flag a transcript speaker who differs from your attribution, and write citations with backlinks. Sends only the quoted words, never the draft; `--dry-run` shows what would be sent. |
 
@@ -100,7 +100,7 @@ export COMMUNITIES_NEWS_API_KEY=cn_...
 python3 skills/local-news-api/scripts/local_news_api.py digest
 python3 skills/local-news-api/scripts/local_news_api.py digest --date today
 
-# 2. Get a key at alaskanews.com/profile/settings -- TICK "READ-ONLY" -- then:
+# 2. Get a key at alaska.news/profile/settings -- TICK "READ-ONLY" -- then:
 export COMMUNITIES_NEWS_API_KEY=cn_...
 
 # 3. See what your key reaches:
@@ -180,7 +180,7 @@ maintained and not a requirement for using it. If you cloned this and it works, 
 
 ## Other newsrooms
 
-alaskanews.com (API `https://alaskanews.com/api/v1`) is the **default**, not a limit. Every
+alaska.news (API `https://alaska.news/api/v1`) is the **default**, not a limit. Every
 newsroom on the platform serves the same API at its own domain, so `NEWS_SITE` and
 `NEWS_COMMUNITY` point the same tool at another newsroom on it, and the usage
 terms are read from whichever newsroom you point at rather than baked in. Today Alaska is the
@@ -204,8 +204,8 @@ directions between the modes the CLI registers and the modes this repo documents
 
 Content from a newsroom is governed by that newsroom's own machine-usage terms, which this
 tool reads from its `robots.txt` `Content-Signal` (falling back to `llms.txt`) on every run
-rather than assuming them. alaskanews.com currently declares **`ai-train=no`** (you may not
-train models on it) and **`ai-input=yes`** (you may quote it with attribution and a backlink).
+rather than assuming them. alaska.news currently declares **`ai-train=yes`** (training is
+permitted), **`search=yes`** and **`ai-input=yes`** (you may quote it with attribution and a backlink).
 Every command prints whatever the newsroom actually declares, and says so plainly if it cannot
 read them. If you publish anything sourced here, name the newsroom and link the source. Those
 content terms are separate from this repository's code license below.

@@ -17,8 +17,8 @@ This repository holds three agent skills. **Local News API** (`skills/local-news
 read-only client for a local newsroom's public API on the Communities News platform. **Meeting
 Prep** (`skills/meeting-prep/`) and **Cite Check** (`skills/cite-check/`) are task skills built on
 that client. The worked example
-everywhere is **Alaska News**: site `https://alaskanews.com`, API `https://alaskanews.com/api/v1`,
-spec `https://alaskanews.com/api/v1/openapi.json`. It is published on ClawHub as
+everywhere is **Alaska News**: site `https://alaska.news`, API `https://alaska.news/api/v1`,
+spec `https://alaska.news/api/v1/openapi.json`. It is published on ClawHub as
 [`local-news-api`](https://clawhub.ai/alaskanews/skills/local-news-api).
 
 ## Layout

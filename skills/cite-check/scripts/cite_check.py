@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import local_news_api as lna  # noqa: E402  (the shared client, shipped beside this file)
 
 NAME = "cite-check"
-VERSION = "0.2.2"
+VERSION = "0.3.0"
 UA = f"{NAME}/{VERSION}"
 lna.UA = UA  # the shared client reads this global on every request
 

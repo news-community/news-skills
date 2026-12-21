@@ -12,11 +12,11 @@ description: >-
 license: MIT-0
 compatibility: >-
   Python 3.9+, standard library only. Needs network access to a Communities News newsroom
-  (alaskanews.com unless NEWS_SITE says otherwise) and your own cn_ key in
+  (alaska.news unless NEWS_SITE says otherwise) and your own cn_ key in
   COMMUNITIES_NEWS_API_KEY; checking against transcripts needs a subscriber's key.
 allowed-tools: Bash
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   author: Communities News, Inc.
   homepage: https://communities.news
   repository: news-community/news-skills
@@ -26,7 +26,7 @@ metadata:
       {"name": "COMMUNITIES_NEWS_API_KEY", "required": false, "description": "Your cn_ key. --dry-run works without it."},
       {"name": "NEWS_DESK_API_KEY", "required": false, "description": "Older name for the key, still read."},
       {"name": "ALASKA_DESK_API_KEY", "required": false, "description": "Oldest name for the key, still read."},
-      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaskanews.com."},
+      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaska.news."},
       {"name": "NEWS_COMMUNITY", "required": false, "description": "Community slug; default alaska-news."},
       {"name": "PLATFORM_API_BASE", "required": false, "description": "API base; default NEWS_SITE + /api/v1."}]}
 ---
@@ -37,8 +37,8 @@ metadata:
 > backlink for each one found. For community journalists, bloggers and civic writers quoting
 > public meetings or local reporting.
 
-The example newsroom is **Alaska News** (`https://alaskanews.com`, API
-`https://alaskanews.com/api/v1`), the default. Every newsroom on the Communities News platform
+The example newsroom is **Alaska News** (`https://alaska.news`, API
+`https://alaska.news/api/v1`), the default. Every newsroom on the Communities News platform
 serves the same API at its own domain; `NEWS_SITE` and `NEWS_COMMUNITY` point this elsewhere.
 
 **This skill only consumes.** It never submits, edits or writes back to the newsroom, and it
@@ -119,13 +119,13 @@ on stderr as JSON, beside the terms, and keeps stdout the report.
 
 The newsroom's usage terms are **read from the newsroom on every run** (its robots.txt
 `Content-Signal`, then llms.txt), never compiled in, and printed under the report. Alaska News
-currently declares `ai-train=no`, `search=yes`, `ai-input=yes`: quote with attribution and a
-backlink, and do not train on it. That is what the Citations list is for.
+currently declares `ai-train=yes`, `search=yes`, `ai-input=yes`: quote with attribution and a
+backlink. That is what the Citations list is for.
 
 ## Auth
 
 Create a key in your account on the newsroom's site (for Alaska News,
-[alaskanews.com/profile/settings](https://alaskanews.com/profile/settings)) and tick **Read-only**:
+[alaska.news/profile/settings](https://alaska.news/profile/settings)) and tick **Read-only**:
 this skill only reads. Then:
 
 ```bash

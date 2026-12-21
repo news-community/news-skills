@@ -164,7 +164,7 @@ class TestRunning:
         assert "under a different speaker from the one the draft names" in out
         outside = re.sub(re.escape(cc.SOURCE_START) + r".*?" + re.escape(cc.SOURCE_END), "", out, flags=re.S)
         assert "Bob Smith" in out and "Bob Smith" not in outside, "the label is the newsroom's text: fenced"
-        assert "https://alaskanews.com/transcript/src%201?t=754" in out
+        assert "https://alaska.news/transcript/src%201?t=754" in out
         assert "## Citations" in out
 
     def test_an_article_is_read_in_full_and_the_newsroom_is_credited(self, env, tmp_path, capsys):
@@ -178,9 +178,9 @@ class TestRunning:
                     "Planners [moved it to Nov. 9](https://x.example/a.pdf). Now planners want it on Dec. 7.")
         cc.main([draft(tmp_path, f'{LQ}moved it to Nov. 9. Now planners want it on Dec. 7{RQ}')])
         out = capsys.readouterr().out
-        assert pages == ["https://alaskanews.com/c/alaska-news/port-delay"]
+        assert pages == ["https://alaska.news/c/alaska-news/port-delay"]
         assert "VERBATIM" in out and "attribute them to the newsroom" in out
-        assert '"Port delay," alaskanews.com, 2026-11-03. https://alaskanews.com/c/alaska-news/port-delay' in out
+        assert '"Port delay," alaska.news, 2026-11-03. https://alaska.news/c/alaska-news/port-delay' in out
 
     def test_a_refused_corpus_is_named_not_counted_as_searched(self, env, tmp_path, capsys):
         env.setenv(lna.KEY_ENV, KEY)

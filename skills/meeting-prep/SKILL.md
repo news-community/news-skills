@@ -8,15 +8,15 @@ description: >-
   newsroom's public API: the meetings, hearings and comment or appeal deadlines coming up on a
   topic, each with its official notice and the coverage already linked to it, and, with an API
   key, what has been reported, what was said at earlier meetings and who is on the record.
-  Read-only. Alaska News at alaskanews.com is the default newsroom.
+  Read-only. Alaska News at alaska.news is the default newsroom.
 license: MIT-0
 compatibility: >-
   Python 3.9+, standard library only. Needs network access to a Communities News newsroom
-  (alaskanews.com unless NEWS_SITE says otherwise). The calendar part needs no key; the record
+  (alaska.news unless NEWS_SITE says otherwise). The calendar part needs no key; the record
   part needs your own cn_ key in COMMUNITIES_NEWS_API_KEY, and transcripts a subscriber's key.
 allowed-tools: Bash
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   author: Communities News, Inc.
   homepage: https://communities.news
   repository: news-community/news-skills
@@ -26,7 +26,7 @@ metadata:
       {"name": "COMMUNITIES_NEWS_API_KEY", "required": false, "description": "Your cn_ key. Without it you still get the calendar part."},
       {"name": "NEWS_DESK_API_KEY", "required": false, "description": "Older name for the key, still read."},
       {"name": "ALASKA_DESK_API_KEY", "required": false, "description": "Oldest name for the key, still read."},
-      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaskanews.com."},
+      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaska.news."},
       {"name": "NEWS_COMMUNITY", "required": false, "description": "Community slug; default alaska-news."},
       {"name": "PLATFORM_API_BASE", "required": false, "description": "API base; default NEWS_SITE + /api/v1."}]}
 ---
@@ -37,8 +37,8 @@ metadata:
 > topic, the official notice for each meeting or deadline, the newsroom's coverage so far, what
 > was said at earlier meetings, and who is on the record. One command, one page.
 
-The example newsroom is **Alaska News** (`https://alaskanews.com`, API
-`https://alaskanews.com/api/v1`), the default. Every newsroom on the Communities News platform
+The example newsroom is **Alaska News** (`https://alaska.news`, API
+`https://alaska.news/api/v1`), the default. Every newsroom on the Communities News platform
 serves the same API at its own domain; `NEWS_SITE` and `NEWS_COMMUNITY` point this elsewhere.
 
 **This skill only consumes.** It never submits, edits or writes back to the newsroom. It cannot
@@ -108,13 +108,13 @@ and community events), `--limit` (events per section), `--history` (results per 
 
 The newsroom's usage terms are **read from the newsroom on every run** (its robots.txt
 `Content-Signal`, then llms.txt), never compiled in, and printed under the page. Alaska News
-currently declares `ai-train=no`, `search=yes`, `ai-input=yes`: quote with attribution and a
-backlink, and do not train on it. If the terms cannot be read, the page says so.
+currently declares `ai-train=yes`, `search=yes`, `ai-input=yes`: quote with attribution and a
+backlink. If the terms cannot be read, the page says so.
 
 ## Auth
 
 Create a key in your account on the newsroom's site (for Alaska News,
-[alaskanews.com/profile/settings](https://alaskanews.com/profile/settings)) and tick **Read-only**:
+[alaska.news/profile/settings](https://alaska.news/profile/settings)) and tick **Read-only**:
 this skill only reads, so it needs nothing more. Then:
 
 ```bash

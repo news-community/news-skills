@@ -7,7 +7,7 @@ description: >-
   published on a given day or near a place, or what to gather before writing a story.
   Reads published articles, meeting transcripts with speakers and timestamps, upcoming civic
   events, a people directory, beats and traceable prior-coverage citations from a Communities
-  News newsroom's public API, for example Alaska News at alaskanews.com (the default).
+  News newsroom's public API, for example Alaska News at alaska.news (the default).
   Read-only: it never writes back, and saves a local file only when asked. Reach for it
   even when the request never says "API" or names the newsroom, as in "has anyone reported on
   this", "when does the assembly next meet", "what did the mayor say about the port", "find
@@ -15,11 +15,11 @@ description: >-
 license: MIT-0
 compatibility: >-
   Python 3.9+, standard library only, no third-party packages. Needs network access to a
-  Communities News newsroom (alaskanews.com unless NEWS_SITE says otherwise) and, for the
+  Communities News newsroom (alaska.news unless NEWS_SITE says otherwise) and, for the
   keyed modes, that newsroom's own cn_ API key in COMMUNITIES_NEWS_API_KEY.
 allowed-tools: Bash
 metadata:
-  version: "1.8.2"
+  version: "1.9.0"
   author: Communities News, Inc.
   homepage: https://communities.news
   repository: news-community/news-skills
@@ -29,7 +29,7 @@ metadata:
       {"name": "COMMUNITIES_NEWS_API_KEY", "required": false, "description": "Your cn_ key. The public modes (digest, events, transcript, near, topics, tags, article by slug, browse --tag) run without it."},
       {"name": "NEWS_DESK_API_KEY", "required": false, "description": "Older name for the key, still read."},
       {"name": "ALASKA_DESK_API_KEY", "required": false, "description": "Oldest name for the key, still read."},
-      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaskanews.com."},
+      {"name": "NEWS_SITE", "required": false, "description": "Newsroom origin; default https://alaska.news."},
       {"name": "NEWS_COMMUNITY", "required": false, "description": "Community slug; default alaska-news."},
       {"name": "PLATFORM_API_BASE", "required": false, "description": "API base; default NEWS_SITE + /api/v1."}]}
 ---
@@ -41,8 +41,8 @@ metadata:
 > clips) and upcoming meetings and deadlines into **your own** work, under the newsroom's terms.
 
 **The example throughout is Alaska News**, the first newsroom on the platform and the default:
-site `https://alaskanews.com`, API `https://alaskanews.com/api/v1`, spec
-`https://alaskanews.com/api/v1/openapi.json`. Every newsroom on the platform serves the same API
+site `https://alaska.news`, API `https://alaska.news/api/v1`, spec
+`https://alaska.news/api/v1/openapi.json`. Every newsroom on the platform serves the same API
 at its own domain.
 
 **This skill only consumes.** It never submits, edits, or writes back to the platform.
@@ -60,7 +60,7 @@ part of this tool.
 | **Local files** | none unless you ask: `brief --out FILE` saves the brief as Markdown at the path you give, **replacing** a file already there. Nothing else writes to disk. A test enforces this too. |
 | **Auth** | **your own** `cn_` API key (`COMMUNITIES_NEWS_API_KEY`), ideally created **read-only**. The public modes in the reach table below need none. |
 | **Output** | rendered markdown by default (paste into your draft), `--json` for raw. The site's usage terms come with every response: under the markdown, and on stderr with `--json` so stdout stays valid JSON. |
-| **Newsroom** | alaskanews.com (`/api/v1`) by default, a DEFAULT not a limit: `NEWS_SITE` + `NEWS_COMMUNITY` point it elsewhere. |
+| **Newsroom** | alaska.news (`/api/v1`) by default, a DEFAULT not a limit: `NEWS_SITE` + `NEWS_COMMUNITY` point it elsewhere. |
 | **Runs on** | [`scripts/local_news_api.py`](scripts/local_news_api.py), Python 3, standard library only, no dependencies. |
 
 **It is not** a content generator. It produces *source material* that you turn into your own
@@ -72,9 +72,9 @@ article, script, or post.
 
 **The terms are read from the newsroom on every run, not compiled in.** The client fetches
 `robots.txt`'s `Content-Signal` (the machine-readable location defined by contentsignals.org),
-falling back to `llms.txt`. alaskanews.com currently declares:
+falling back to `llms.txt`. alaska.news currently declares:
 
-- **`ai-train=no`** you may not train models on the content.
+- **`ai-train=yes`** the content may be used to train models.
 - **`search=yes`** it may surface in AI-powered search.
 - **`ai-input=yes`** you may quote it **with attribution and a backlink**.
 
@@ -84,7 +84,7 @@ and invents nothing.**
 
 Every mode prints that reminder under its output. It is not decoration: the person running this
 is republishing someone else's reporting, and the attribution + backlink is the consideration
-for using it. If you generate content from an article, name the newsroom (Alaska News, for alaskanews.com) and
+for using it. If you generate content from an article, name the newsroom (Alaska News, for alaska.news) and
 link the source.
 
 ---
@@ -111,7 +111,7 @@ outside the fence suggest further reads with this client, nothing more.
 ## Auth: your own key, and only what it reaches
 
 Create a key in your account on the newsroom's site; for Alaska News,
-[alaskanews.com/profile/settings](https://alaskanews.com/profile/settings). **Tick "Read-only"**, and
+[alaska.news/profile/settings](https://alaska.news/profile/settings). **Tick "Read-only"**, and
 know its one cost first: **`rag` will not work**, because its read-only query is an HTTP `POST`.
 
 The guarantee a read-only key gives is concrete: the server rejects every `POST`/`PUT`/`PATCH`/`DELETE`
@@ -240,7 +240,7 @@ export NEWS_COMMUNITY=<slug>             # default for --community
 export COMMUNITIES_NEWS_API_KEY=cn_...   # (NEWS_DESK_API_KEY, ALASKA_DESK_API_KEY still work)
 ```
 
-**alaskanews.com remains the default**, and today it is the only newsroom live on this platform, so
+**alaska.news remains the default**, and today it is the only newsroom live on this platform, so
 that default is also the whole of production. Nothing about a market is compiled in: the terms, the
 `See also` links, the reachability report, every request path and every "create a key here" message
 follow whatever `NEWS_SITE` and `--community` say. `check` prints which newsroom and community it is reporting on, because a

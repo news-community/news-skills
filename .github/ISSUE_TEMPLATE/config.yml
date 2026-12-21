@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/news-community/news-skills/security/advisories/new
     about: Do not open a public issue. Revoke a leaked key yourself at your newsroom's /profile/settings first.
   - name: A correction to the reporting itself
-    url: https://alaskanews.com
+    url: https://alaska.news
     about: Editorial corrections belong with the newsroom that published it, not with this client. The link goes to the default newsroom.

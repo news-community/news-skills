@@ -626,7 +626,7 @@ class TestClipResolvesRatherThanDownloads:
     def test_relative_location_is_resolved_to_something_fetchable(self, monkeypatch):
         def _boom(*a, **k):
             raise ad.urllib.error.HTTPError(
-                "https://alaskanews.com/api/v1/clips/x/stream", 302,
+                "https://alaska.news/api/v1/clips/x/stream", 302,
                 "Found", {"Location": "/storage/clip.mp4"}, None)
         monkeypatch.setattr(ad.urllib.request, "build_opener",
                             lambda *a, **k: type("O", (), {"open": staticmethod(_boom)})())
@@ -871,7 +871,7 @@ class TestNewsroomAgnostic:
     def test_defaults_are_still_alaska(self, monkeypatch):
         monkeypatch.delenv("NEWS_SITE", raising=False)
         monkeypatch.delenv("NEWS_COMMUNITY", raising=False)
-        assert ad.site() == "https://alaskanews.com"
+        assert ad.site() == "https://alaska.news"
         assert ad.default_community() == "alaska-news"
 
     def test_api_base_is_derived_from_the_site(self, monkeypatch):
@@ -931,13 +931,13 @@ class TestNewsroomAgnostic:
                 and "alaska" in n.value.lower() and id(n) not in docstrings]
 
     def test_only_the_defaults_name_alaska(self):
-        """A key-creation or 401 message that names alaskanews.com sends a reader
+        """A key-creation or 401 message that names alaska.news sends a reader
         of another newsroom to the wrong site. A registry scanner found five such
         strings in 1.6.0 (SkillSpector SQP-3). Only the configuration constants
         may name the default newsroom; everything a reader sees derives from
         NEWS_SITE. Shown able to fire first, on a planted message."""
-        planted = 'def f():\n    """Alaska is fine in a docstring."""\n    print("Get a key at alaskanews.com")\n'
-        assert self._alaska_strings(planted) == ["Get a key at alaskanews.com"]
+        planted = 'def f():\n    """Alaska is fine in a docstring."""\n    print("Get a key at alaska.news")\n'
+        assert self._alaska_strings(planted) == ["Get a key at alaska.news"]
         allowed = {ad.DEFAULT_SITE, ad.DEFAULT_COMMUNITY, ad.OLDEST_KEY_ENV}
         stray = [s for s in self._alaska_strings(Path(SCRIPT).read_text()) if s not in allowed]
         assert not stray, f"reader-facing strings that name Alaska: {stray}"
@@ -1497,7 +1497,7 @@ class TestWorkspaceEnvCannotRedirectTheKey:
         ad._load_env()
         import os
         assert "PLATFORM_API_BASE" not in os.environ and "NEWS_SITE" not in os.environ
-        assert ad.api_base() == "https://alaskanews.com/api/v1"
+        assert ad.api_base() == "https://alaska.news/api/v1"
         err = capsys.readouterr().err
         assert "Ignored PLATFORM_API_BASE" in err and "Ignored NEWS_SITE" in err
 
@@ -1945,7 +1945,7 @@ class TestDigestDay:
         ad.cmd_digest(_Args(date="2026-09-29", tz="UTC"))
         out = capsys.readouterr().out
         assert "1 story" in out and "12:00  **Story 7**" in out and "Summary 7." in out
-        assert "https://alaskanews.com/c/alaska-news/story-7" in out
+        assert "https://alaska.news/c/alaska-news/story-7" in out
         assert "public feed, no key" in out and "TERMS" in out
 
     def test_without_tz_the_zone_is_asked_of_the_newsroom(self, monkeypatch, capsys):
@@ -2014,7 +2014,7 @@ class TestBrief:
                                         "## Meetings, hearings and deadlines", "## Beats and subjects",
                                         "## Fill these in before you write")]
         assert order == sorted(order)
-        assert "https://alaskanews.com/c/alaska-news/port-deal" in out
+        assert "https://alaska.news/c/alaska-news/port-deal" in out
         assert '"We will fund it."' in out and "[transcript src9]" in out
 
     def test_the_four_blanks_are_there(self, monkeypatch, capsys):
@@ -2341,7 +2341,7 @@ class TestTheSuiteIsOffline:
         # the request must have gone to the dead proxy.
         assert os.environ.get("https_proxy") == _DEAD_PROXY
         with pytest.raises(OSError) as e:
-            urllib.request.urlopen("https://alaskanews.com/robots.txt", timeout=5)
+            urllib.request.urlopen("https://alaska.news/robots.txt", timeout=5)
         assert "refused" in str(e.value).lower() or "111" in str(e.value) or "61" in str(e.value)
 
     def test_a_subprocess_is_blocked_too(self):

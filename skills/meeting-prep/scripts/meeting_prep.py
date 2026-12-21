@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import local_news_api as lna  # noqa: E402  (the shared client, shipped beside this file)
 
 NAME = "meeting-prep"
-VERSION = "0.2.2"
+VERSION = "0.3.0"
 UA = f"{NAME}/{VERSION}"
 # The shared client reads its User-Agent from this module global on every request,
 # so the newsroom sees which skill asked.

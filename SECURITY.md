@@ -2,7 +2,7 @@
 
 ## What this repo is, in security terms
 
-Three agent skills that read a Communities News newsroom API, alaskanews.com by default: the
+Three agent skills that read a Communities News newsroom API, alaska.news by default: the
 `local-news-api` client, a single Python file, and two task skills (`meeting-prep`, `cite-check`)
 that each ship a byte-identical copy of it. They run on your machine, have no server and no
 database, store nothing, and handle exactly one secret: **your own API key**.
@@ -18,7 +18,7 @@ to work out.
 ## If your API key leaks
 
 Revoke it yourself, immediately, at your newsroom's `…/profile/settings` (for the default
-newsroom, `alaskanews.com/profile/settings`). You do not need us and you should not wait for us. Then create a replacement with **Read-only** ticked: a read-only key is
+newsroom, `alaska.news/profile/settings`). You do not need us and you should not wait for us. Then create a replacement with **Read-only** ticked: a read-only key is
 rejected by the server on every write method before a handler runs, so a leaked one cannot be used
 to damage the newsroom.
 
@@ -96,7 +96,7 @@ anything anyone said at a microphone.
 response should take a few days; if it does not, open a public issue saying only that you are
 waiting on a private report, with no detail.
 
-**In alaskanews.com itself:** that is the platform, not this client, and it is a separate codebase.
+**In alaska.news itself:** that is the platform, not this client, and it is a separate codebase.
 Report it through the site rather than here. If you are unsure which side a problem is on, report it
 privately here and it will be routed.
 

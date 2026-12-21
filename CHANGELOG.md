@@ -8,6 +8,18 @@ names the skill.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are the day the work
 landed on `main`.
 
+## local-news-api 1.9.0, meeting-prep 0.3.0 and cite-check 0.3.0 - 2026-12-21
+
+### Changed
+
+- **Alaska News is at `https://alaska.news`**, now its canonical site, so `NEWS_SITE` defaults to
+  it and the API to `https://alaska.news/api/v1` (checked: `/api/v1/me` answers 401 without a key,
+  the spec and robots.txt answer). The task skills carry the same client. `alaskanews.com` still
+  answers while it redirects, so setting `NEWS_SITE=https://alaskanews.com` keeps working for now.
+- **The documented terms match what the newsroom serves**: its robots.txt declares
+  `ai-train=yes, search=yes, ai-input=yes`, where the docs still said `ai-train=no`. The client
+  never relied on the docs; it reads the terms on every run.
+
 ## local-news-api 1.8.2, meeting-prep 0.2.2 and cite-check 0.2.2 - 2026-11-19
 
 From a second code review, of the 1.8.1 and 0.2.1 releases. Each fix landed with a test shown

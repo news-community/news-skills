@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 local_news_api.py, a READ-ONLY client for a Communities News newsroom's public API.
-Example: Alaska News at alaskanews.com, whose API is https://alaskanews.com/api/v1.
+Example: Alaska News at alaska.news, whose API is https://alaska.news/api/v1.
 
 For external creators (community journalists, bloggers, civic writers) to pull
 published articles, meeting transcripts, public events, and prior-coverage RAG
 into their OWN work. It never writes back to the platform: submitting content
 back to the newsroom is a separate, editor-authenticated workflow, not this tool.
 
-DEFAULTS to alaskanews.com, which is the only newsroom live on this platform
+DEFAULTS to alaska.news, which is the only newsroom live on this platform
 today. It is not limited to it: set NEWS_SITE and NEWS_COMMUNITY to point it at
 another one. Nothing about a market is compiled in.
 
@@ -75,7 +75,7 @@ from pathlib import Path
 
 # --- which newsroom this is pointed at ------------------------------------------
 #
-# The platform behind alaskanews.com is multi-community by design (it maps a host
+# The platform behind alaska.news is multi-community by design (it maps a host
 # to a community), and this client already took `--community` and a base-URL
 # override. What kept it Alaska-only was four hard-coded constants, not its
 # structure. They are defaults now, so pointing it at another newsroom on the
@@ -86,11 +86,11 @@ from pathlib import Path
 #     COMMUNITIES_NEWS_API_KEY=cn_...   your key (cn_ is the Communities News prefix)
 #     PLATFORM_API_BASE=...             override only if the API is not at /api/v1
 
-DEFAULT_SITE = "https://alaskanews.com"
+DEFAULT_SITE = "https://alaska.news"
 DEFAULT_COMMUNITY = "alaska-news"
 # Kept equal to SKILL.md's metadata.version by a test; it was "1.1" while the
 # skill shipped 1.2.0, which is the drift that test exists to stop.
-UA = "local-news-api/1.8.2"
+UA = "local-news-api/1.9.0"
 
 
 def site():
@@ -2406,7 +2406,7 @@ def keyed_probes(community):
 # role reaches it, so there is nothing to request) from `requires_role` (a
 # membership you could be granted), which is the distinction this list existed
 # to preserve and the one a bare 401 destroys. The public spec for /me is at
-# <newsroom>/api/v1/openapi.json (for Alaska News, alaskanews.com/api/v1/openapi.json).
+# <newsroom>/api/v1/openapi.json (for Alaska News, alaska.news/api/v1/openapi.json).
 _STATUS = {401: "needs a key", 403: "forbidden (role/scope)", 429: "rate-limited",
            0: "unreachable", TIMED_OUT: "timed out (slow, not blocked)",
            NON_JSON: "non-JSON reply"}

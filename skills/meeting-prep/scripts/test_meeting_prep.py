@@ -129,7 +129,7 @@ class TestCalendar:
              ev(2, "Port appeal deadline", kind="public_notice")])
         out = run(capsys, "port")
         assert "Official notice: https://gov.example/notice" in out
-        assert "[Port story](https://alaskanews.com/c/alaska-news/port-story)" in out
+        assert "[Port story](https://alaska.news/c/alaska-news/port-story)" in out
         assert "Official notice: none on the newsroom's calendar" in out
 
     def test_the_source_url_wins_over_the_desk_note(self):
@@ -167,7 +167,7 @@ class TestTheRecord:
         out = run(capsys, "port")
         said = out.split("## What was said at earlier meetings")[1].split("##")[0]
         assert "(not searched)" in said and "subscriber" in said
-        assert "[Port deal](https://alaskanews.com/c/alaska-news/port-deal) (2026-10-01)" in out
+        assert "[Port deal](https://alaska.news/c/alaska-news/port-deal) (2026-10-01)" in out
         assert "## People on the record (0)" in out and "nothing found in what was searched" in out
 
     def test_a_corpus_missing_without_a_reason_is_not_called_empty(self, api, capsys, monkeypatch):
@@ -191,7 +191,7 @@ class TestTheRecord:
              "source_id": "src-1", "content": "We will vote in December."}]}}})
         out = run(capsys, "port")
         assert "Jane Doe, in *Assembly, Nov 4* at 12:34" in out
-        assert "https://alaskanews.com/transcript/src-1?t=754" in out
+        assert "https://alaska.news/transcript/src-1?t=754" in out
 
     def test_only_past_events_come_from_search(self, api, capsys, monkeypatch):
         monkeypatch.setenv(lna.KEY_ENV, "cn_" + "0" * 40)
