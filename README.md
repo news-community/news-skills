@@ -3,6 +3,7 @@
 [![tests](https://github.com/news-community/news-skills/actions/workflows/test.yml/badge.svg)](https://github.com/news-community/news-skills/actions/workflows/test.yml)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue.svg)](LICENSE)
 [![ClawHub: local-news-api](https://img.shields.io/badge/ClawHub-local--news--api-orange.svg)](https://clawhub.ai/alaskanews/skills/local-news-api)
+[![alaska.news uptime report](https://sitesinthewoods.com/badge/alaskanews-com.svg)](https://sitesinthewoods.com/status/alaskanews-com)
 
 Open, read-only tools for building on community newsroom reporting, from Communities News.
 The example newsroom throughout is **Alaska News** at [alaska.news](https://alaska.news),
